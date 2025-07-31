@@ -228,7 +228,7 @@
   }
 
   // creates a new fresh DOM node
-  function _fnNewNode(nodeName, attributes, callback, inject, _node, _attr) {
+  function _fnNewNode(nodeName, attributes, callback, attach, _node, _attr) {
     // debug
     debug('Creating a new DOM node.', nodeName, attributes);
 
@@ -244,7 +244,7 @@
       }
     }
 
-    if (inject) {
+    if (attach) {
       document.head.appendChild(_node);
 
       // debug
@@ -423,7 +423,7 @@
       // collects target script tags for lazy loading
       _scripts = _fnQueryAll(selector || SELECTOR_JS);
 
-      // if ($$[META_PRELOAD] !== CONST_FALSE) {
+      // if (!isReady) {
       // adds preload nodes
       _fnForEach(_scripts, _preload);
       // }
